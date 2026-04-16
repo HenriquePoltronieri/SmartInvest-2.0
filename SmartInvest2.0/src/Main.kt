@@ -4,11 +4,8 @@ import kotlin.random.Random
 
 abstract class Investimento(val titular: String) {
 
-    // Encapsulamento
     protected var saldo: Double = 0.0
     protected val dataAbertura: LocalDate = LocalDate.now().minusDays(100)
-
-    // Controle de lucro acumulado
     protected var lucro: Double = 0.0
 
     protected abstract fun calcularRendimento()
@@ -34,7 +31,6 @@ abstract class Investimento(val titular: String) {
 
         val taxa = if (dias < 90) 0.225 else 0.15
 
-        // imposto apenas sobre o lucro proporcional ao valor resgatado
         val proporcao = valor / saldo
         val lucroProporcional = lucro * proporcao
         val imposto = lucroProporcional * taxa
@@ -61,7 +57,7 @@ abstract class Investimento(val titular: String) {
 class FundoImobiliario(titular: String) : Investimento(titular) {
 
     override fun calcularRendimento() {
-        val rendimento = saldo * 0.005 // 0.5%
+        val rendimento = saldo * 0.005
         saldo += rendimento
         lucro += rendimento
         println("Rendimento FI aplicado: R$$rendimento")
